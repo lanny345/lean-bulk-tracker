@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bulk Tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Lean Bulk Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d30;--panel2:#1c2740;--line:#2b3854;--text:#f3f6fc;--muted:#a8b4ca;--green:#58d69b;--amber:#f5c66b;--red:#ff8585;--blue:#8bbcff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{padding:calc(18px + env(safe-area-inset-top)) 18px 16px;background:linear-gradient(145deg,#172541,#101729);border-bottom:1px solid var(--line)}
+h1{font-size:23px;margin:0 0 5px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0}p{color:var(--muted);line-height:1.45;margin:5px 0}
+.wrap{max-width:720px;margin:auto;padding:16px}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{font-size:12px;color:var(--green);border:1px solid #32664f;padding:5px 9px;border-radius:20px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}.stat small,.muted,small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:4px}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#111a2b;border-top:1px solid var(--line);padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}.tabs button{background:none;border:0;color:var(--muted);font-size:11px;padding:5px;min-width:60px}.tabs button.active{color:var(--green)}.tabs span{display:block;font-size:20px;margin-bottom:3px}
+button,.btn{border:0;border-radius:11px;background:var(--green);color:#07140e;font-weight:700;padding:12px 14px;font-size:14px;cursor:pointer}.btn.secondary,button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#48252b;color:#ffd9d9}.full{width:100%}select,input,textarea{width:100%;background:#0d1526;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:16px;min-width:0}label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}.field{margin:9px 0}.row{display:flex;align-items:center;gap:9px}.row>*{flex:1}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}.exercise{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}.exercise-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.pill{font-size:11px;border-radius:20px;padding:5px 8px;background:#24334d;color:var(--muted);white-space:nowrap}.pill.good{background:#173b30;color:var(--green)}.pill.warn{background:#46391f;color:var(--amber)}.sets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.setbox{background:#10192b;border:1px solid var(--line);border-radius:10px;padding:8px}.setbox input{padding:9px 6px;text-align:center;margin-top:4px}.setbox label{text-align:center}.hint{font-size:12px;color:var(--muted);margin-top:8px}.bar{height:8px;border-radius:20px;background:#27334b;overflow:hidden}.bar>i{display:block;height:100%;background:var(--green)}.hidden{display:none!important}.listrow{padding:11px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border:0}.notice{padding:11px;border-radius:11px;background:#18372f;color:#baf3d8;font-size:13px;margin:10px 0}.warnbox{padding:11px;border-radius:11px;background:#3c321e;color:#ffe0a0;font-size:13px;margin:10px 0}
+</style>
+</head>
+<body>
+<header><div class="topline"><div><h1>Lean Bulk Tracker</h1><p>12-week strength & muscle plan</p></div><span class="tag">OFFLINE READY</span></div>
+<div class="stats"><div class="card stat" style="margin:0"><small>Current weight</small><strong id="headerWeight">86.7 kg</strong></div><div class="card stat" style="margin:0"><small>Daily protein target</small><strong>180 g</strong></div></div></header>
+<main class="wrap">
+<section id="home">
+ <div class="between"><h2>Your training</h2><span class="pill" id="weekLabel">Week 1 of 12</span></div>
+ <div class="card"><div class="between"><b>Programme progress</b><b id="progressPct">8%</b></div><div class="bar" style="margin:10px 0"><i id="progressBar" style="width:8%"></i></div><p id="weekMessage">Build a baseline and focus on clean technique.</p></div>
+ <div id="deloadNotice" class="warnbox hidden">Deload week: use fewer working sets, lighter loads if needed, and stay well away from failure.</div>
+ <div class="card"><h3>Start a workout</h3><p>Choose the session you're doing today.</p><div class="row" style="margin-top:12px"><button onclick="startWorkout('A')" class="full">Workout A</button><button onclick="startWorkout('B')" class="full">Workout B</button><button onclick="startWorkout('C')" class="full">Workout C</button></div><p class="hint">Suggested: Monday A · Wednesday B · Friday C. You can train on different days.</p></div>
+ <div class="card"><h3>Next progression targets</h3><div id="nextTargets"><p>Log a workout to see suggested increases here.</p></div></div>
+ <div class="card"><h3>Quick guidance</h3><p>• Most sets: finish with 1–2 good reps in reserve.</p><p>• Compounds: rest 2–3 minutes. Isolation: 60–90 seconds.</p><p>• Increase load only after every prescribed set reaches the top of its rep range.</p></div>
+</section>
+<section id="workout" class="hidden">
+ <div class="between"><h2 id="workoutTitle">Workout A</h2><button class="secondary" onclick="showTab('home')">Close</button></div>
+ <div class="row"><div class="field"><label>Programme week</label><select id="weekSelect" onchange="changeWeek()"></select></div><div class="field"><label>Session date</label><input id="sessionDate" type="date"></div></div>
+ <div id="workoutNotice"></div><div id="exerciseList"></div>
+ <div class="card"><h3>Session notes</h3><textarea id="sessionNotes" rows="3" placeholder="How did it feel? Any technique notes?"></textarea></div>
+ <button class="full" onclick="saveWorkout()">Save workout</button><p class="hint">Your entries are saved on this device when you tap Save workout.</p>
+</section>
+<section id="progress" class="hidden">
+ <h2>Body progress</h2><div class="card"><p>Record a consistent morning weigh-in (ideally a weekly average) and waist measurement.</p>
+ <div class="field"><label>Week</label><select id="measureWeek"></select></div>
+ <div class="row"><div class="field"><label>Body weight (kg)</label><input id="bodyWeight" type="number" step="0.1" placeholder="86.7"></div><div class="field"><label>Waist (cm)</label><input id="waist" type="number" step="0.1" placeholder="Optional"></div></div>
+ <button class="full" onclick="saveMeasurement()">Save measurement</button></div>
+ <div class="card"><h3>Weight history</h3><div id="weightHistory"><p>No measurements saved yet.</p></div></div>
+ <div class="card"><h3>Lean-bulk targets</h3><p>Start around 200–250 calories above maintenance. Aim to gain roughly 0.1–0.2kg per week. Adjust calories only after reviewing 2–3 weeks of averages.</p><p><b>Protein target: 180g/day.</b></p></div>
+</section>
+<section id="history" class="hidden">
+ <h2>Training history</h2><div id="historyList" class="card"><p>No workouts saved yet.</p></div>
+</section>
+<section id="settings" class="hidden">
+ <h2>Settings & backup</h2>
+ <div class="card"><h3>Programme overview</h3><p>12 weeks · 3 full-body sessions · deload weeks 4, 8 and 12.</p><p>Deload set counts are automatically reduced by roughly half.</p></div>
+ <div class="card"><h3>Backup your data</h3><p>Export a backup file regularly so your training history can be restored if you change phones or clear browser data.</p><button class="full" onclick="exportData()">Export backup</button><div class="field"><label>Restore from backup</label><input type="file" id="importFile" accept="application/json" onchange="importData(event)"></div></div>
+ <div class="card"><h3>Reset</h3><p>This deletes workout logs and measurements stored on this device.</p><button class="danger full" onclick="resetData()">Reset all saved data</button></div>
+ <div class="card"><p>Data is stored locally in this browser on your iPhone. This app does not send your workout records to a server.</p></div>
+</section>
+</main>
+<nav class="tabs">
+<button class="active" data-tab="home" onclick="showTab('home')"><span>⌂</span>Home</button>
+<button data-tab="workout" onclick="showTab('workout')"><span>🏋</span>Workout</button>
+<button data-tab="progress" onclick="showTab('progress')"><span>↗</span>Progress</button>
+<button data-tab="history" onclick="showTab('history')"><span>▤</span>History</button>
+<button data-tab="settings" onclick="showTab('settings')"><span>⚙</span>Settings</button>
+</nav>
+<script>
+const PLAN={
+A:[["Barbell bench press",3,6,8,"2–3 min"],["Barbell back squat",3,6,8,"2–3 min"],["Chest-supported row",3,8,10,"2–3 min"],["Seated dumbbell shoulder press",2,8,10,"90–120 sec"],["Lying leg curl",2,10,12,"60–90 sec"],["Cable tricep pushdown",2,10,12,"60–90 sec"],["Dumbbell bicep curl",2,10,12,"60–90 sec"]],
+B:[["Incline dumbbell press",3,8,12,"2 min"],["Romanian deadlift",3,8,10,"2–3 min"],["Lat pulldown",3,8,12,"2 min"],["Leg press",3,10,12,"2–3 min"],["Dumbbell lateral raises",3,12,15,"60–90 sec"],["Cable bicep curls",2,10,12,"60–90 sec"],["Overhead cable tricep extension",2,10,12,"60–90 sec"],["Standing calf raises",2,12,15,"60–90 sec"]],
+C:[["Machine chest press",3,10,12,"2 min"],["Seated cable row",3,10,12,"2 min"],["Bulgarian split squat",2,8,10,"2 min"],["Seated leg curl",3,10,15,"60–90 sec"],["Cable lateral raises",2,12,15,"60–90 sec"],["Neutral-grip lat pulldown",2,10,12,"2 min"],["Preacher curl",2,10,12,"60–90 sec"],["Rope tricep pushdown",2,10,12,"60–90 sec"],["Cable crunch",3,12,15,"60–90 sec"]]
+};
+const KEY="leanBulkTrackerV1";
+let data=loadData(), activeWorkout="A", activeWeek=1, currentEntries={};
+function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||{workouts:[],measurements:{}}}catch(e){return {workouts:[],measurements:{}}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));}
+function isDeload(w){return [4,8,12].includes(Number(w))}
+function setsFor(ex,w){return isDeload(w)?Math.max(1,Math.ceil(ex[1]/2)):ex[1]}
+function showTab(tab){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(tab).classList.remove("hidden");document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));if(tab==="home")renderHome();if(tab==="progress")renderProgress();if(tab==="history")renderHistory();}
+function init(){
+ for(let w=1;w<=12;w++){weekSelect.add(new Option("Week "+w,w));measureWeek.add(new Option("Week "+w,w))}
+ weekSelect.value=1;measureWeek.value=1;sessionDate.value=new Date().toISOString().slice(0,10);
+ if("serviceWorker" in navigator && location.protocol!=="file:")navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+ renderHome();
+}
+function startWorkout(letter){activeWorkout=letter;activeWeek=Number(weekSelect.value||1);weekSelect.value=activeWeek;currentEntries={};sessionNotes.value="";workoutTitle.textContent="Workout "+letter;sessionDate.value=new Date().toISOString().slice(0,10);renderWorkout();showTab("workout")}
+function changeWeek(){activeWeek=Number(weekSelect.value);renderWorkout()}
+function previousBest(name,week){let candidates=data.workouts.filter(x=>x.exercise===name && x.week<week).sort((a,b)=>b.week-a.week);return candidates[0]||null}
+function renderWorkout(){
+ const wk=activeWeek, arr=PLAN[activeWorkout];workoutNotice.innerHTML=isDeload(wk)?'<div class="warnbox">Deload week. Reduced working sets are shown below.</div>':'<div class="notice">Work with 1–2 reps in reserve. Log working sets only.</div>';
+ exerciseList.innerHTML="";
+ arr.forEach((ex,i)=>{
+  const n=setsFor(ex,wk), prev=previousBest(ex[0],wk), id="ex"+i;
+  let saved= data.workouts.find(x=>x.week===wk && x.session===activeWorkout && x.exercise===ex[0]);
+  let html=`<div class="exercise"><div class="exercise-head"><div><h3>${ex[0]}</h3><p>${n} sets · ${ex[2]}–${ex[3]} reps · Rest ${ex[4]}</p></div><span class="pill">${isDeload(wk)?"DELOAD":"WORKING SETS"}</span></div>`;
+  if(prev) html+=`<p class="hint">Previous logged: ${prev.weight}kg · ${prev.reps.join(" / ")} reps (week ${prev.week})</p>`;
+  html+=`<div class="field"><label>Working weight (kg)</label><input type="number" step="0.5" id="${id}weight" placeholder="Enter weight" value="${saved?saved.weight:""}" oninput="updateStatus(${i})"></div><div class="sets">`;
+  for(let j=0;j<n;j++){let val=saved&&saved.reps[j]!=null?saved.reps[j]:"";html+=`<div class="setbox"><label>Set ${j+1} reps</label><input type="number" min="0" max="100" id="${id}rep${j}" placeholder="${ex[2]}–${ex[3]}" value="${val}" oninput="updateStatus(${i})"></div>`}
+  html+=`</div><p class="hint" id="${id}status">Enter all prescribed sets to see progression guidance.</p></div>`;
+  exerciseList.insertAdjacentHTML("beforeend",html);
+  updateStatus(i);
+ });
+}
+function updateStatus(i){
+ const ex=PLAN[activeWorkout][i], n=setsFor(ex,activeWeek), vals=[];
+ for(let j=0;j<n;j++){let el=document.getElementById("ex"+i+"rep"+j);vals.push(el&&el.value!==""?Number(el.value):null)}
+ let st=document.getElementById("ex"+i+"status");
+ if(vals.every(v=>v!==null&&v>=ex[3])){st.innerHTML='<span style="color:var(--green);font-weight:700">✓ Increase weight next time</span> — all sets reached the top of the rep range.'}
+ else if(vals.some(v=>v!==null)){st.textContent="Keep building: aim to add reps while staying within the target range."}
+ else{st.textContent="Enter all prescribed sets to see progression guidance."}
+}
+function saveWorkout(){
+ const entries=[];
+ PLAN[activeWorkout].forEach((ex,i)=>{
+  let wt=document.getElementById("ex"+i+"weight").value;
+  let reps=[];for(let j=0;j<setsFor(ex,activeWeek);j++){let v=document.getElementById("ex"+i+"rep"+j).value;reps.push(v===""?null:Number(v))}
+  if(wt!==""||reps.some(v=>v!==null)){entries.push({week:activeWeek,session:activeWorkout,date:sessionDate.value,exercise:ex[0],weight:wt===""?0:Number(wt),reps})}
+ });
+ data.workouts=data.workouts.filter(x=>!(x.week===activeWeek&&x.session===activeWorkout));
+ data.workouts.push(...entries);data.workouts.sort((a,b)=>a.week-b.week||a.session.localeCompare(b.session));
+ data.notes=data.notes||{};data.notes[activeWeek+activeWorkout]=sessionNotes.value;
+ persist();alert("Workout saved on this device.");showTab("home");
+}
+function renderHome(){
+ let latest=Object.values(data.measurements).filter(x=>x.weight).sort((a,b)=>Number(b.week)-Number(a.week))[0];
+ headerWeight.textContent=(latest?latest.weight:86.7)+" kg";
+ weekLabel.textContent="Week "+(latest?latest.week:1)+" of 12";
+ let wk=latest?Number(latest.week):1;progressPct.textContent=Math.round(wk/12*100)+"%";progressBar.style.width=(wk/12*100)+"%";
+ weekMessage.textContent=isDeload(wk)?"Deload and recover. Keep technique crisp.": "Build a baseline and focus on clean technique.";
+ deloadNotice.classList.toggle("hidden",!isDeload(wk));
+ let suggestions=[];
+ for(let letter of ["A","B","C"])for(let ex of PLAN[letter]){
+  let prev=data.workouts.filter(x=>x.exercise===ex[0]).sort((a,b)=>b.week-a.week)[0];
+  if(prev&&prev.reps.length&&prev.reps.every(v=>v!==null&&v>=ex[3]))suggestions.push(`<div class="listrow"><b>${ex[0]}</b><br><span style="color:var(--green)">Next time: consider a small weight increase from ${prev.weight}kg</span></div>`);
+ }
+ nextTargets.innerHTML=suggestions.length?suggestions.slice(0,5).join(""):"<p>Log a workout and reach the top of the rep range on all sets to unlock weight-increase suggestions.</p>";
+}
+function saveMeasurement(){
+ let w=Number(measureWeek.value), weight=bodyWeight.value, waistVal=waist.value;
+ if(!weight&&!waistVal){alert("Enter a body weight or waist measurement.");return}
+ data.measurements[w]={week:w,weight:weight?Number(weight):"",waist:waistVal?Number(waistVal):""};persist();alert("Measurement saved.");renderProgress();renderHome();
+}
+function renderProgress(){
+ let entries=Object.values(data.measurements).sort((a,b)=>a.week-b.week);
+ weightHistory.innerHTML=entries.length?entries.map(x=>`<div class="listrow"><div class="between"><b>Week ${x.week}</b><b>${x.weight?x.weight+" kg":"—"}</b></div><p>Waist: ${x.waist?x.waist+" cm":"—"}</p></div>`).join(""):"<p>No measurements saved yet.</p>";
+ let m=data.measurements[measureWeek.value];bodyWeight.value=m?.weight||"";waist.value=m?.waist||"";
+}
+function renderHistory(){
+ let items=[...data.workouts].sort((a,b)=>b.week-a.week);
+ historyList.innerHTML=items.length?items.map(x=>`<div class="listrow"><div class="between"><b>Week ${x.week} · Workout ${x.session}</b><small>${x.date||""}</small></div><p>${x.exercise}: ${x.weight}kg · ${x.reps.map(v=>v??"—").join(" / ")} reps</p></div>`).join(""):"<p>No workouts saved yet.</p>";
+}
+function exportData(){
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="lean-bulk-backup.json";a.click();URL.revokeObjectURL(url);
+}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.workouts||!d.measurements)throw 0;data=d;persist();alert("Backup restored.");renderHome();renderHistory();renderProgress()}catch(err){alert("That backup file could not be read.")}};r.readAsText(f)}
+function resetData(){if(confirm("Delete all workouts and measurements saved on this device? Export a backup first if you want to keep them.")){data={workouts:[],measurements:{}};persist();renderHome();renderHistory();renderProgress();alert("Local data cleared.")}}
+init();
+</script>
+</body></html>
