@@ -68,9 +68,37 @@ button,.btn{border:0;border-radius:11px;background:var(--green);color:#07140e;fo
 </nav>
 <script>
 const PLAN={
-A:[["Barbell bench press",3,6,8,"2–3 min"],["Barbell back squat",3,6,8,"2–3 min"],["Chest-supported row",3,8,10,"2–3 min"],["Seated dumbbell shoulder press",2,8,10,"90–120 sec"],["Lying leg curl",2,10,12,"60–90 sec"],["Cable tricep pushdown",2,10,12,"60–90 sec"],["Dumbbell bicep curl",2,10,12,"60–90 sec"]],
-B:[["Incline dumbbell press",3,8,12,"2 min"],["Romanian deadlift",3,8,10,"2–3 min"],["Lat pulldown",3,8,12,"2 min"],["Leg press",3,10,12,"2–3 min"],["Dumbbell lateral raises",3,12,15,"60–90 sec"],["Cable bicep curls",2,10,12,"60–90 sec"],["Overhead cable tricep extension",2,10,12,"60–90 sec"],["Standing calf raises",2,12,15,"60–90 sec"]],
-C:[["Machine chest press",3,10,12,"2 min"],["Seated cable row",3,10,12,"2 min"],["Bulgarian split squat",2,8,10,"2 min"],["Seated leg curl",3,10,15,"60–90 sec"],["Cable lateral raises",2,12,15,"60–90 sec"],["Neutral-grip lat pulldown",2,10,12,"2 min"],["Preacher curl",2,10,12,"60–90 sec"],["Rope tricep pushdown",2,10,12,"60–90 sec"],["Cable crunch",3,12,15,"60–90 sec"]]
+ A:[
+ ["Barbell bench press",3,6,8,"2–3 min"],
+ ["Barbell back squat",3,6,8,"2–3 min"],
+ ["Chest-supported row",3,8,10,"2–3 min"],
+ ["Seated dumbbell shoulder press",2,8,10,"90–120 sec"],
+ ["Lying leg curl",2,10,12,"60–90 sec"],
+ ["Cable tricep pushdown",2,10,12,"60–90 sec"],
+ ["Incline dumbbell curl",3,8,12,"90–120 sec"]
+ ],
+ B:[
+ ["Incline dumbbell press",3,8,12,"2 min"],
+ ["Romanian deadlift",3,8,10,"2–3 min"],
+ ["Lat pulldown",3,8,12,"2 min"],
+ ["Leg press",3,10,12,"2–3 min"],
+ ["Dumbbell lateral raises",3,12,15,"60–90 sec"],
+ ["Dumbbell hammer curl",3,10,12,"90 sec"],
+ ["Overhead cable tricep extension",2,10,12,"60–90 sec"],
+ ["Standing calf raises",2,12,15,"60–90 sec"]
+ ],
+ C:[
+ ["Machine chest press",3,10,12,"2 min"],
+ ["Seated cable row",3,10,12,"2 min"],
+ ["Bulgarian split squat",2,8,10,"2 min"],
+ ["Lying leg curl",3,10,15,"60–90 sec"],
+ ["Cable lateral raises",2,12,15,"60–90 sec"],
+ ["Neutral-grip lat pulldown",2,10,12,"2 min"],
+ ["EZ-bar preacher curl",3,8,12,"90–120 sec"],
+ ["Single-arm cable curl",2,12,15,"60–90 sec"],
+ ["Rope tricep pushdown",2,10,12,"60–90 sec"],
+ ["Cable crunch",3,12,15,"60–90 sec"]
+ ]
 };
 const KEY="leanBulkTrackerV1";
 let data=loadData(), activeWorkout="A", activeWeek=1, currentEntries={};
